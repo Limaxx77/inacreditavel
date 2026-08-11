@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#120406" />
+  <title>Do Petrolina para a Dona Anna</title>
+  <meta name="description" content="Uma pequena história, em três capítulos." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&family=Parisienne&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="progress" aria-hidden="true">
+    <span class="progress__bar" id="progressBar"></span>
+  </div>
+
+  <nav class="dots" aria-label="Navegação entre capítulos">
+    <a href="#capitulo-1" class="dot active" aria-label="Capítulo 1"></a>
+    <a href="#capitulo-2" class="dot" aria-label="Capítulo 2"></a>
+    <a href="#capitulo-3" class="dot" aria-label="Capítulo 3"></a>
+  </nav>
+
+  <main>
+
+    <section class="panel panel--photo panel--one" id="capitulo-1">
+      <img class="panel__photo" src="assets/foto-01.jpeg" alt="Foto do casal em um momento íntimo" />
+      <div class="panel__shade"></div>
+      <div class="glow glow--one"></div>
+
+      <header class="topline reveal">
+        <span class="eyebrow">01 / 03</span>
+        <span class="tiny-star">✦</span>
+      </header>
+
+      <div class="content content--bottom">
+        <p class="kicker reveal">DO PETROLINA PARA A</p>
+        <h1 class="hero-title reveal">Dona Anna.</h1>
+        <div class="divider reveal"></div>
+
+        <p class="lead reveal">
+          Uma declaração em TI<br>
+          Na priemira vez que eu te vi <em>eu já sabia, seus olhos eram como diamantes brilhando</em>
+        </p>
+
+        <p class="copy reveal">
+          Lembro de chegar em casa e meu pai perguntar "EAI COMO FOI LÁ?" e logo eu falei de você e falei "ELA É CHEIROSA DMSSSSS" ali comeuçou o ABSURDO né Dona Anna?
+        </p>
+
+        <a class="scroll-cue reveal" href="#capitulo-2">
+          continuar
+          <span>↓</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="panel panel--photo panel--two" id="capitulo-2">
+      <img class="panel__photo" src="assets/foto-02.png" alt="Foto do casal sorrindo em um evento" />
+      <div class="panel__shade panel__shade--strong"></div>
+      <div class="glow glow--two"></div>
+
+      <header class="topline reveal">
+        <span class="eyebrow">02 / 03</span>
+        <span class="tiny-star">✦</span>
+      </header>
+
+      <div class="content content--center">
+        <p class="script reveal">Tem coisas que a gente não sabe explicar.</p>
+
+        <p class="lead reveal">
+          É o jeito que você faz meu dia ficar melhor sem fazer esforço.
+        </p>
+
+        <p class="copy reveal">
+          Talvez dê medo. No primeiro olhar. Tudo brilhou 
+        </p>
+
+        <p class="statement reveal">
+          Eu quero conhecer você de verdade, sem pressa.<br>
+          Um passo de cada vez. Como você mesma disse, ninguem vence um homem paciente
+        </p>
+
+        <a class="scroll-cue reveal" href="#capitulo-3">
+          último capítulo
+          <span>↓</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="panel panel--final" id="capitulo-3">
+      <video class="final-video" autoplay muted loop playsinline>
+    <source src="assets/VIDEOANNA.mp4" type="video/mp4">
+</video>
+
+<div class="video-overlay"></div>
+      <div class="grain"></div>
+      <div class="moon" aria-hidden="true"></div>
+      <div class="final-glow"></div>
+
+      <header class="topline reveal">
+        <span class="eyebrow">03 / 03</span>
+        <span class="tiny-star">✦</span>
+      </header>
+
+      <div class="content content--center final-content">
+        <span class="quote-mark reveal">“</span>
+
+        <h2 class="final-title reveal">
+          Às vezes, tudo que a gente precisa é de um
+          <span>“ABSURDO” </span>
+        </h2>
+
+        <div class="divider reveal"></div>
+
+        <p class="copy copy--final reveal">
+          A vida é cheia de coisas INACREDITÁVEIS
+        </p>
+
+        <div class="music-card reveal" role="group" aria-label="Música escolhida">
+          <div class="music-icon">♪</div>
+          <div class="music-meta">
+            <strong>Caso Indefinido</strong>
+            <span>Cristiano Araújo</span>
+          </div>
+          <button class="play-btn" id="playBtn" aria-label="Abrir música">▶</button>
+        </div>
+
+        <p class="script script--final reveal">
+          Daqui à pouco o Petrolina ta ai ein e tem mais capitiulos por vir
+        </p>
+
+        <p class="small-note reveal">
+          CALMA ISSO NÃO É UM PEDIDO DE NAMORO KKKK AINDA..... :)
+        </p>
+
+        <a class="back-top reveal" href="#capitulo-1">recomeçar ↑</a>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

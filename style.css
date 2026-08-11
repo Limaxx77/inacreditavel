@@ -1,0 +1,749 @@
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+:root{
+  --bg:#100204;
+  --wine:#6f0d19;
+  --red:#cc1d2b;
+  --soft:#efc0b9;
+  --cream:#fff8f1;
+  --muted:rgba(255,248,241,.72);
+}
+
+html{
+  scroll-behavior:smooth;
+  scroll-snap-type:y mandatory;
+  background:var(--bg);
+}
+
+body{
+  font-family:"Inter", sans-serif;
+  background:var(--bg);
+  color:var(--cream);
+  overflow-x:hidden;
+}
+
+main{
+  width:100%;
+}
+
+.panel{
+  position:relative;
+  min-height:100svh;
+  overflow:hidden;
+  scroll-snap-align:start;
+  isolation:isolate;
+  display:flex;
+}
+
+.panel__photo{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-5;
+    transform:scale(1.08);
+    transition:transform 1.5s ease;
+}
+
+
+/* PRIMEIRA FOTO */
+.panel--one .panel__photo{
+
+    /* joga a pessoa mais para direita e deixa espaço para texto */
+    object-position:68% 50%;
+
+    /* melhora contraste e clima romântico */
+    filter:
+    brightness(.82)
+    contrast(1.15)
+    saturate(1.15)
+    sepia(.18);
+
+}
+
+
+/* efeito de aproximação quando entra na tela */
+.panel--one:hover .panel__photo{
+    transform:scale(1.12);
+}
+
+.panel--two .panel__photo{
+  object-position:50% 48%;
+  filter:saturate(.86) contrast(1.06) brightness(.72);
+}
+
+.panel__shade{
+
+    position:absolute;
+    inset:0;
+    z-index:-4;
+
+    background:
+
+    /* escurece onde fica o texto */
+    linear-gradient(
+        90deg,
+        rgba(10,0,2,.95) 0%,
+        rgba(10,0,2,.75) 30%,
+        rgba(10,0,2,.25) 65%,
+        rgba(10,0,2,.55) 100%
+    ),
+
+    /* tom vermelho romântico */
+    radial-gradient(
+        circle at 20% 25%,
+        rgba(220,30,45,.55),
+        transparent 45%
+    );
+
+}
+
+.panel__shade--strong{
+  background:
+    linear-gradient(180deg, rgba(9,0,6,.25), rgba(9,0,6,.18) 38%, rgba(8,0,3,.85) 78%, rgba(7,0,3,.97)),
+    linear-gradient(90deg, rgba(71,0,23,.38), transparent 50%, rgba(40,0,17,.32));
+}
+
+.glow{
+  position:absolute;
+  z-index:-3;
+  pointer-events:none;
+  border-radius:50%;
+  filter:blur(90px);
+  opacity:.35;
+}
+
+.glow--one{
+  width:360px;
+  height:360px;
+  background:#e3292f;
+  left:-130px;
+  top:10%;
+}
+
+.glow--two{
+  width:420px;
+  height:420px;
+  background:#b41356;
+  right:-160px;
+  top:28%;
+}
+
+.topline{
+  position:absolute;
+  top:max(24px, env(safe-area-inset-top));
+  left:clamp(22px, 6vw, 86px);
+  right:clamp(22px, 6vw, 86px);
+  z-index:5;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.eyebrow{
+  font-size:11px;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.72);
+}
+
+.tiny-star{
+  font-size:15px;
+  color:var(--soft);
+}
+
+.content{
+  width:min(860px, 88vw);
+  margin:auto;
+  position:relative;
+  z-index:4;
+}
+
+.content--bottom{
+  margin-top:auto;
+  margin-bottom:clamp(52px, 10vh, 110px);
+}
+
+.content--center{
+  text-align:center;
+  align-self:center;
+  margin-top:5vh;
+}
+
+.kicker{
+  font-size:clamp(11px, 1.2vw, 13px);
+  letter-spacing:.35em;
+  text-transform:uppercase;
+  color:rgba(255,248,241,.72);
+  margin-bottom:8px;
+}
+
+.hero-title{
+  font-family:"Parisienne", cursive;
+  font-size:clamp(62px, 10vw, 116px);
+  font-weight:400;
+  line-height:.9;
+  color:#ffd8ce;
+  text-shadow:0 8px 34px rgba(0,0,0,.45);
+  margin-bottom:24px;
+}
+
+.divider{
+  width:76px;
+  height:1px;
+  background:linear-gradient(90deg, transparent, var(--soft), transparent);
+  margin:24px 0;
+}
+
+.content--center .divider{
+  margin-left:auto;
+  margin-right:auto;
+}
+
+.lead{
+  max-width:700px;
+  font-family:"Cormorant Garamond", serif;
+  font-size:clamp(28px, 4vw, 52px);
+  line-height:1.03;
+  font-weight:500;
+  text-wrap:balance;
+}
+
+.content--center .lead,
+.content--center .copy,
+.content--center .statement{
+  margin-left:auto;
+  margin-right:auto;
+}
+
+.lead em{
+  color:#ff6f73;
+  font-style:normal;
+}
+
+.copy{
+  max-width:620px;
+  margin-top:20px;
+  font-family:"Cormorant Garamond", serif;
+  font-size:clamp(18px, 2.2vw, 28px);
+  line-height:1.45;
+  color:var(--muted);
+  text-wrap:balance;
+}
+
+.statement{
+  max-width:680px;
+  margin-top:28px;
+  padding-top:24px;
+  border-top:1px solid rgba(255,255,255,.16);
+  font-family:"Cormorant Garamond", serif;
+  font-size:clamp(19px, 2vw, 27px);
+  line-height:1.45;
+  color:#fff4ec;
+}
+
+.script{
+  font-family:"Parisienne", cursive;
+  font-size:clamp(42px, 6.5vw, 80px);
+  line-height:1;
+  color:#ff7c82;
+  margin-bottom:24px;
+  text-wrap:balance;
+}
+
+.scroll-cue,
+.back-top{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  margin-top:32px;
+  color:rgba(255,255,255,.62);
+  text-decoration:none;
+  text-transform:uppercase;
+  letter-spacing:.22em;
+  font-size:10px;
+  transition:.25s ease;
+}
+
+.scroll-cue:hover,
+.back-top:hover{
+  color:white;
+  transform:translateY(-2px);
+}
+
+.scroll-cue span{
+  color:#ff6c71;
+  font-size:18px;
+}
+
+.panel--final{
+  background:
+    radial-gradient(circle at 72% 19%, rgba(145,10,16,.28), transparent 22%),
+    radial-gradient(circle at 50% 70%, rgba(81,5,14,.45), transparent 46%),
+    linear-gradient(180deg, #100103 0%, #170305 48%, #090102 100%);
+}
+
+.grain{
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  opacity:.18;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,.18) 0 1px, transparent 1px),
+    radial-gradient(circle at 60% 70%, rgba(255,255,255,.13) 0 1px, transparent 1px);
+  background-size:27px 27px, 41px 41px;
+  mix-blend-mode:overlay;
+}
+
+.moon{
+  position:absolute;
+  top:10%;
+  right:9%;
+  width:100px;
+  aspect-ratio:1;
+  border-radius:50%;
+  background:#a90d17;
+  box-shadow:0 0 55px rgba(255,23,46,.22);
+  opacity:.5;
+  z-index:-1;
+}
+
+.moon::after{
+  content:"";
+  position:absolute;
+  width:92px;
+  height:92px;
+  border-radius:50%;
+  background:#100103;
+  left:22px;
+  top:-8px;
+}
+
+.final-glow{
+  position:absolute;
+  inset:auto 0 0;
+  height:42%;
+  background:radial-gradient(ellipse at 50% 100%, rgba(137,10,24,.35), transparent 66%);
+  z-index:-1;
+}
+
+.final-content{
+  width:min(760px, 88vw);
+}
+
+.quote-mark{
+  display:block;
+  font-family:"Cormorant Garamond", serif;
+  font-size:96px;
+  line-height:.6;
+  color:#e92434;
+}
+
+.final-title{
+  max-width:720px;
+  margin:18px auto 0;
+  font-family:"Cormorant Garamond", serif;
+  font-size:clamp(30px, 5vw, 58px);
+  font-weight:500;
+  line-height:1.08;
+  text-wrap:balance;
+}
+
+.final-title span{
+  color:#ff7d82;
+}
+
+.copy--final{
+  max-width:560px;
+}
+
+.music-card{
+  width:min(520px, 100%);
+  margin:34px auto 0;
+  padding:16px 18px;
+  border:1px solid rgba(255,255,255,.12);
+  background:linear-gradient(135deg, rgba(123,10,26,.44), rgba(31,3,8,.7));
+  backdrop-filter:blur(10px);
+  border-radius:18px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  box-shadow:0 18px 60px rgba(0,0,0,.28);
+}
+
+.music-icon{
+  width:48px;
+  height:48px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  background:rgba(222,28,49,.16);
+  color:#ff5664;
+  font-size:24px;
+}
+
+.music-meta{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  text-align:left;
+  flex:1;
+}
+
+.music-meta strong{
+  font-size:14px;
+  font-weight:500;
+}
+
+.music-meta span{
+  font-size:12px;
+  color:rgba(255,255,255,.55);
+}
+
+.play-btn{
+  width:42px;
+  height:42px;
+  border:0;
+  border-radius:50%;
+  background:#fff7f1;
+  color:#32030a;
+  cursor:pointer;
+  font-size:15px;
+  transition:.2s ease;
+}
+
+.play-btn:hover{
+  transform:scale(1.06);
+}
+
+.script--final{
+  margin-top:36px;
+  font-size:clamp(42px, 6vw, 72px);
+}
+
+.small-note{
+  margin-top:-8px;
+  font-size:10px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.42);
+}
+
+.progress{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  height:2px;
+  z-index:50;
+  background:rgba(255,255,255,.05);
+}
+
+.progress__bar{
+  display:block;
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg, #8c111b, #ff5960);
+  box-shadow:0 0 18px rgba(255,66,79,.55);
+}
+
+.dots{
+  position:fixed;
+  right:18px;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:40;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.dot{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:rgba(255,255,255,.28);
+  transition:.25s ease;
+}
+
+.dot.active{
+  background:#ff7378;
+  transform:scale(1.5);
+}
+
+.reveal{
+  opacity:0;
+  transform:translateY(20px);
+  transition:opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible{
+  opacity:1;
+  transform:none;
+}
+
+@media (max-width: 760px){
+  .content{
+    width:86vw;
+  }
+
+  .content--bottom{
+    margin-bottom:max(44px, env(safe-area-inset-bottom));
+  }
+
+  .panel--one .panel__photo{
+    object-position:55% 48%;
+  }
+
+  .panel--two .panel__photo{
+    object-position:52% 50%;
+  }
+
+  .panel__shade{
+    background:
+      linear-gradient(180deg, rgba(10,0,3,.24), rgba(10,0,3,.12) 32%, rgba(8,0,2,.78) 68%, rgba(8,0,2,.98) 100%),
+      radial-gradient(circle at 15% 18%, rgba(198,22,33,.48), transparent 42%);
+  }
+
+  .lead{
+    font-size:clamp(27px, 8vw, 42px);
+  }
+
+  .copy{
+    font-size:18px;
+  }
+
+  .statement{
+    font-size:18px;
+  }
+
+  .script{
+    font-size:clamp(42px, 13vw, 68px);
+  }
+
+  .dots{
+    right:10px;
+  }
+
+  .moon{
+    width:74px;
+    top:9%;
+    right:11%;
+  }
+
+  .moon::after{
+    width:68px;
+    height:68px;
+    left:17px;
+  }
+
+  .final-content{
+    padding-top:22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  .reveal{
+    opacity:1;
+    transform:none;
+    transition:none;
+  }
+}
+
+
+/* ================================
+   CORREÇÃO FINAL - HERO ROMÂNTICO
+   ================================ */
+
+.panel--one{
+    position:relative;
+}
+
+
+/* FOTO PRINCIPAL */
+.panel--one .panel__photo{
+
+    object-position:72% 50%;
+
+    filter:
+    brightness(.95)
+    contrast(1.18)
+    saturate(1.22)
+    sepia(.12);
+
+    transform:scale(1.06);
+
+    animation:photoZoom 18s ease-in-out infinite alternate;
+
+}
+
+
+@keyframes photoZoom{
+
+    from{
+        transform:scale(1.06);
+    }
+
+    to{
+        transform:scale(1.12);
+    }
+
+}
+
+
+/* OVERLAY CINEMATOGRÁFICO */
+.panel--one .panel__shade{
+
+    background:
+
+    linear-gradient(
+        90deg,
+        rgba(5,0,2,.92) 0%,
+        rgba(5,0,2,.65) 32%,
+        rgba(5,0,2,.22) 70%,
+        rgba(5,0,2,.45) 100%
+    ),
+
+    radial-gradient(
+        circle at 18% 25%,
+        rgba(220,35,45,.48),
+        transparent 45%
+    );
+
+}
+
+
+/* LUZ VERMELHA SUAVE */
+.panel--one::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+    radial-gradient(
+        circle at 25% 20%,
+        rgba(255,60,70,.18),
+        transparent 35%
+    );
+
+    pointer-events:none;
+
+    z-index:-1;
+
+}
+
+
+/* MOBILE */
+@media(max-width:760px){
+
+    .panel--one .panel__photo{
+
+        object-position:65% 50%;
+
+        transform:scale(1.08);
+
+    }
+
+} /* ==========================
+   VIDEO BACKGROUND FINAL
+========================== */
+
+.panel--final{
+    position:relative;
+    overflow:hidden;
+}
+
+
+/* vídeo ocupando toda tela */
+
+.final-video{
+
+    position:absolute;
+
+    inset:0;
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    z-index:-5;
+
+    filter:
+    brightness(.45)
+    contrast(1.15)
+    saturate(1.2);
+
+}
+
+
+/* camada vermelha por cima */
+
+.video-overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    z-index:-4;
+
+    background:
+
+    linear-gradient(
+        180deg,
+        rgba(10,0,3,.65),
+        rgba(20,0,5,.75)
+    ),
+
+    radial-gradient(
+        circle at center,
+        rgba(160,15,35,.35),
+        transparent 55%
+    );
+
+}
+
+
+
+/* deixa o texto mais destacado */
+
+.final-content{
+
+    position:relative;
+
+    z-index:5;
+
+}
+
+
+/* efeito cinematográfico no vídeo */
+
+.final-video{
+
+    animation:
+    videoZoom 20s ease-in-out infinite alternate;
+
+}
+
+
+@keyframes videoZoom{
+
+    from{
+        transform:scale(1);
+    }
+
+    to{
+        transform:scale(1.08);
+    }
+
+}
